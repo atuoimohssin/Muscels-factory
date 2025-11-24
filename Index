@@ -1,0 +1,502 @@
+import React, { useState } from 'react';
+import { Dumbbell, User, Heart, Home, Search, BookOpen, Bell, Play, Clock, TrendingUp, ChevronRight, X, Share2, Bookmark } from 'lucide-react';
+
+export default function GymApp() {
+  const [currentView, setCurrentView] = useState('splash');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedArticle, setSelectedArticle] = useState(null);
+
+  // Workout Guide Articles - Replace with your Blogger content
+  const articles = [
+    { 
+      id: 1, 
+      title: 'Complete Guide to Chest Training', 
+      category: 'chest',
+      readTime: '8 min read',
+      views: '2.5K',
+      image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop',
+      video: 'https://www.youtube.com/embed/rT7DgCr-3pg',
+      excerpt: 'Learn the fundamentals of building a massive chest with proper form and technique.',
+      content: `
+        <h2>Building a Strong Chest</h2>
+        <p>Chest training is one of the most popular muscle groups to train. A well-developed chest not only looks impressive but also contributes to overall upper body strength.</p>
+        
+        <h3>Key Principles</h3>
+        <p>• Progressive overload is essential for chest growth</p>
+        <p>• Focus on full range of motion</p>
+        <p>• Include both pressing and fly movements</p>
+        <p>• Train chest 2-3 times per week</p>
+        
+        <h3>Best Exercises</h3>
+        <p>The bench press remains the king of chest exercises. It allows you to move heavy weight and progressively overload the muscle. Cable flyes and dumbbell presses provide excellent variety.</p>
+        
+        <h3>Common Mistakes</h3>
+        <p>Many beginners bounce the bar off their chest or use too much weight. This reduces effectiveness and increases injury risk. Always control the weight and feel the muscle working.</p>
+      `,
+      tags: ['Chest', 'Mass Building', 'Beginner']
+    },
+    { 
+      id: 2, 
+      title: 'Back Training: Width vs Thickness', 
+      category: 'back',
+      readTime: '10 min read',
+      views: '3.1K',
+      image: 'https://images.unsplash.com/photo-1605296867424-35fc25c9212a?w=600&h=400&fit=crop',
+      video: 'https://www.youtube.com/embed/eGo4IYlbE5g',
+      excerpt: 'Discover how to build a complete back with proper exercise selection and technique.',
+      content: `
+        <h2>Understanding Back Development</h2>
+        <p>Your back is composed of several muscle groups that require different movements for complete development. Understanding the difference between width and thickness is crucial.</p>
+        
+        <h3>Width Development</h3>
+        <p>Pull-ups and lat pulldowns are your go-to exercises for building back width. These vertical pulling movements target the lats and create that V-taper physique.</p>
+        
+        <h3>Thickness Development</h3>
+        <p>Rows - whether barbell, dumbbell, or cable - build back thickness. These horizontal pulling movements target the mid-back, rhomboids, and lower lats.</p>
+        
+        <h3>Training Schedule</h3>
+        <p>Combine both width and thickness exercises in each back workout. Start with heavy compound movements and finish with isolation work for complete development.</p>
+      `,
+      tags: ['Back', 'Muscle Building', 'Technique']
+    },
+    { 
+      id: 3, 
+      title: 'Arm Training Science: Biceps & Triceps', 
+      category: 'arms',
+      readTime: '7 min read',
+      views: '4.2K',
+      image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&h=400&fit=crop',
+      video: 'https://www.youtube.com/embed/kwG2ipFRgfo',
+      excerpt: 'Master the science behind building impressive arms with this comprehensive guide.',
+      content: `
+        <h2>Building Bigger Arms</h2>
+        <p>Big arms are the most visible sign of a dedicated lifter. However, many people train arms incorrectly and waste time on ineffective exercises.</p>
+        
+        <h3>Bicep Training</h3>
+        <p>The bicep has two heads - the long head and short head. Curls with different grips target these heads differently. Vary your hand position throughout your training.</p>
+        
+        <h3>Tricep Training</h3>
+        <p>The triceps make up 2/3 of your arm mass. Focus on overhead extensions for the long head and pushdowns for the lateral and medial heads.</p>
+        
+        <h3>Optimal Training Volume</h3>
+        <p>10-20 sets per week for each muscle group. Don't overtrain - arms are already worked during chest and back training.</p>
+      `,
+      tags: ['Arms', 'Biceps', 'Triceps']
+    },
+    { 
+      id: 4, 
+      title: 'Shoulder Development: 3D Delts Guide', 
+      category: 'shoulders',
+      readTime: '9 min read',
+      views: '2.8K',
+      image: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop',
+      video: 'https://www.youtube.com/embed/qEwKCR5JCog',
+      excerpt: 'Build round, capped shoulders with proper training for all three deltoid heads.',
+      content: `
+        <h2>Complete Shoulder Training</h2>
+        <p>The shoulders consist of three heads: anterior (front), medial (side), and posterior (rear). Each requires specific exercises for balanced development.</p>
+        
+        <h3>Front Delts</h3>
+        <p>Often overtrained from pressing movements. Front raises can help, but most people get enough stimulation from bench press and overhead press.</p>
+        
+        <h3>Side Delts</h3>
+        <p>Lateral raises are king for side delt development. These create the wide shoulder look. High volume works well for this muscle group.</p>
+        
+        <h3>Rear Delts</h3>
+        <p>Often neglected but crucial for shoulder health and aesthetics. Face pulls and reverse flyes should be training staples.</p>
+      `,
+      tags: ['Shoulders', 'Bodybuilding', 'Form']
+    },
+    { 
+      id: 5, 
+      title: 'Leg Day: The Complete Lower Body Guide', 
+      category: 'legs',
+      readTime: '12 min read',
+      views: '3.7K',
+      image: 'https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=600&h=400&fit=crop',
+      video: 'https://www.youtube.com/embed/ultWZbUMPL8',
+      excerpt: 'Everything you need to know about building powerful, muscular legs.',
+      content: `
+        <h2>Building Powerful Legs</h2>
+        <p>Leg training is demanding but essential. Strong legs provide a foundation for overall strength and athletic performance.</p>
+        
+        <h3>Quad Development</h3>
+        <p>Squats, leg press, and lunges are your primary quad builders. Front squats particularly target the quads with less spinal loading.</p>
+        
+        <h3>Hamstring Training</h3>
+        <p>Romanian deadlifts and leg curls develop the hamstrings. Don't neglect this muscle group - it's crucial for knee health and athletic performance.</p>
+        
+        <h3>Training Frequency</h3>
+        <p>Train legs 2-3 times per week with at least 48 hours between sessions. Legs need adequate recovery due to the high training volume.</p>
+      `,
+      tags: ['Legs', 'Strength', 'Mass']
+    },
+    { 
+      id: 6, 
+      title: 'Core Training: Beyond Six Pack Abs', 
+      category: 'core',
+      readTime: '6 min read',
+      views: '5.1K',
+      image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop',
+      video: 'https://www.youtube.com/embed/DHD1-2P94DI',
+      excerpt: 'Build a strong, functional core that improves all your lifts and daily activities.',
+      content: `
+        <h2>Core Training Essentials</h2>
+        <p>Your core does more than just create visible abs. It stabilizes your spine during all movements and transfers force between upper and lower body.</p>
+        
+        <h3>Training Principles</h3>
+        <p>Train core 2-4 times per week. Focus on anti-rotation, anti-extension, and anti-lateral flexion exercises, not just crunches.</p>
+        
+        <h3>Best Exercises</h3>
+        <p>Planks, dead bugs, pallof presses, and hanging leg raises provide functional core strength. These exercises translate to better performance in compound lifts.</p>
+        
+        <h3>Visible Abs</h3>
+        <p>Remember: abs are made in the kitchen. You can have strong abs but they won't show without lowering body fat through proper nutrition.</p>
+      `,
+      tags: ['Core', 'Abs', 'Functional']
+    }
+  ];
+
+  const categories = [
+    { id: 'chest', name: 'Chest', icon: '💪', color: 'bg-red-500' },
+    { id: 'back', name: 'Back', icon: '🏋️', color: 'bg-blue-500' },
+    { id: 'arms', name: 'Arms', icon: '💪', color: 'bg-purple-500' },
+    { id: 'shoulders', name: 'Shoulders', icon: '🔥', color: 'bg-yellow-500' },
+    { id: 'legs', name: 'Legs', icon: '🦵', color: 'bg-green-500' },
+    { id: 'core', name: 'Core', icon: '⚡', color: 'bg-pink-500' }
+  ];
+
+  const filteredArticles = selectedCategory === 'all' 
+    ? articles 
+    : articles.filter(a => a.category === selectedCategory);
+
+  // Article Detail View
+  if (selectedArticle) {
+    const article = articles.find(a => a.id === selectedArticle);
+    return (
+      <div className="min-h-screen bg-black text-white overflow-y-auto pb-20">
+        <div className="relative">
+          <img 
+            src={article.image} 
+            alt={article.title}
+            className="w-full h-72 object-cover"
+          />
+          <button 
+            onClick={() => setSelectedArticle(null)}
+            className="absolute top-4 left-4 bg-black bg-opacity-70 rounded-full p-2 backdrop-blur-sm"
+          >
+            <X size={24} className="text-white" />
+          </button>
+          <div className="absolute top-4 right-4 flex gap-2">
+            <button className="bg-black bg-opacity-70 rounded-full p-2 backdrop-blur-sm">
+              <Bookmark size={24} className="text-white" />
+            </button>
+            <button className="bg-black bg-opacity-70 rounded-full p-2 backdrop-blur-sm">
+              <Share2 size={24} className="text-white" />
+            </button>
+          </div>
+          <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black to-transparent p-6">
+            <div className="flex gap-2 mb-2">
+              {article.tags.map(tag => (
+                <span key={tag} className="bg-lime-400 text-black text-xs px-3 py-1 rounded-full font-semibold">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h1 className="text-3xl font-bold">{article.title}</h1>
+          </div>
+        </div>
+
+        <div className="p-4 space-y-6">
+          <div className="flex items-center gap-4 text-gray-400 text-sm">
+            <div className="flex items-center gap-1">
+              <Clock size={16} />
+              <span>{article.readTime}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <TrendingUp size={16} />
+              <span>{article.views} views</span>
+            </div>
+          </div>
+
+          <div className="bg-gray-900 rounded-xl p-4">
+            <p className="text-gray-300 text-lg">{article.excerpt}</p>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+              <Play className="text-lime-400" size={24} />
+              Video Tutorial
+            </h3>
+            <div className="relative bg-gray-900 rounded-xl overflow-hidden" style={{paddingBottom: '56.25%'}}>
+              <iframe
+                src={article.video}
+                className="absolute top-0 left-0 w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div className="prose prose-invert max-w-none">
+            <div 
+              className="text-gray-300 space-y-4 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+          </div>
+
+          <div className="bg-gradient-to-r from-lime-400 to-green-500 rounded-xl p-6 text-black">
+            <h3 className="text-xl font-bold mb-2">Ready to Start?</h3>
+            <p className="mb-4">Apply these techniques in your next workout!</p>
+            <button className="bg-black text-lime-400 px-6 py-3 rounded-full font-semibold">
+              Create Workout Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (currentView === 'splash') {
+    return (
+      <div className="min-h-screen bg-black text-white flex flex-col justify-between p-6 relative overflow-hidden">
+        <div 
+          className="absolute inset-0 opacity-30"
+          style={{
+            backgroundImage: 'url(https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=1200&fit=crop)',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center'
+          }}
+        ></div>
+        
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black to-black"></div>
+
+        <div className="flex-1 flex flex-col justify-center items-center z-10">
+          <h1 className="text-5xl font-bold mb-4 text-center">
+            <span className="text-lime-400">Keep Going</span>
+          </h1>
+          <p className="text-gray-400 text-center max-w-xs mb-8">
+            Your body can stand almost anything. It's your mind that you have to convince.
+          </p>
+          
+          <div className="w-48 h-48 bg-gradient-to-br from-lime-400 to-green-600 rounded-full flex items-center justify-center mb-8 shadow-2xl">
+            <BookOpen size={80} className="text-black" />
+          </div>
+        </div>
+
+        <button 
+          onClick={() => setCurrentView('home')}
+          className="bg-lime-400 text-black font-semibold py-4 px-8 rounded-full flex items-center justify-center gap-2 hover:bg-lime-300 transition z-10"
+        >
+          <span>Start Learning</span>
+          <span>→</span>
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-black text-white pb-20">
+      {/* Header */}
+      <div className="bg-lime-400 text-black p-4 rounded-b-3xl">
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-white rounded-full overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&h=100&fit=crop" 
+                alt="User"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-sm opacity-80">Welcome To GYM</p>
+              <p className="font-semibold">Angel Bator</p>
+            </div>
+          </div>
+          <div className="relative">
+            <Bell size={24} />
+            <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
+          </div>
+        </div>
+
+        {/* Hero Card */}
+        <div className="relative rounded-2xl overflow-hidden h-48">
+          <img 
+            src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop" 
+            alt="Workout"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent"></div>
+          <div className="relative p-6 h-full flex flex-col justify-center">
+            <h2 className="text-2xl font-bold mb-1 text-white">Learn & Grow</h2>
+            <p className="text-lg mb-4 text-white">Master Your Training</p>
+            <button className="bg-lime-400 text-black px-6 py-2 rounded-full font-semibold flex items-center gap-2 w-fit">
+              <BookOpen size={18} />
+              Explore Guides
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Categories */}
+      <div className="p-4">
+        <div className="flex justify-between items-center mb-4">
+          <h3 className="text-xl font-semibold">Training Categories</h3>
+          <button className="text-lime-400 text-sm">See all</button>
+        </div>
+        
+        <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
+          <button
+            onClick={() => setSelectedCategory('all')}
+            className={`px-4 py-2 rounded-lg whitespace-nowrap ${
+              selectedCategory === 'all' ? 'bg-lime-400 text-black' : 'bg-gray-800 text-white'
+            }`}
+          >
+            All Guides
+          </button>
+          {categories.map(cat => (
+            <button
+              key={cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-4 py-2 rounded-lg flex items-center gap-2 whitespace-nowrap ${
+                selectedCategory === cat.id ? 'bg-lime-400 text-black' : 'bg-gray-800 text-white'
+              }`}
+            >
+              <span>{cat.icon}</span>
+              <span>{cat.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Featured Article */}
+      <div className="px-4 mb-6">
+        <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+          <TrendingUp className="text-lime-400" size={20} />
+          Featured Guide
+        </h3>
+        <div 
+          onClick={() => setSelectedArticle(1)}
+          className="relative rounded-xl overflow-hidden cursor-pointer"
+        >
+          <img 
+            src={articles[0].image} 
+            alt={articles[0].title}
+            className="w-full h-48 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+          <div className="absolute bottom-0 p-4 w-full">
+            <div className="flex gap-2 mb-2">
+              <span className="bg-lime-400 text-black text-xs px-2 py-1 rounded-full font-semibold">
+                Featured
+              </span>
+            </div>
+            <h4 className="text-lg font-bold text-white mb-1">{articles[0].title}</h4>
+            <p className="text-gray-300 text-sm mb-2">{articles[0].excerpt}</p>
+            <div className="flex gap-3 text-xs text-gray-400">
+              <span className="flex items-center gap-1">
+                <Clock size={12} /> {articles[0].readTime}
+              </span>
+              <span className="flex items-center gap-1">
+                <TrendingUp size={12} /> {articles[0].views}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Articles List */}
+      <div className="px-4">
+        <h3 className="text-lg font-semibold mb-3">Latest Training Guides</h3>
+        <div className="space-y-3">
+          {filteredArticles.slice(1).map(article => (
+            <div 
+              key={article.id} 
+              onClick={() => setSelectedArticle(article.id)}
+              className="bg-gray-900 rounded-xl overflow-hidden flex cursor-pointer hover:bg-gray-800 transition"
+            >
+              <img 
+                src={article.image} 
+                alt={article.title}
+                className="w-32 h-32 object-cover"
+              />
+              <div className="flex-1 p-4 flex flex-col justify-between">
+                <div>
+                  <h4 className="font-semibold text-base mb-1 line-clamp-2">{article.title}</h4>
+                  <p className="text-gray-400 text-sm line-clamp-2">{article.excerpt}</p>
+                </div>
+                <div className="flex items-center justify-between mt-2">
+                  <div className="flex gap-3 text-xs text-gray-500">
+                    <span className="flex items-center gap-1">
+                      <Clock size={12} /> {article.readTime}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <TrendingUp size={12} /> {article.views}
+                    </span>
+                  </div>
+                  <ChevronRight size={18} className="text-lime-400" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom Navigation */}
+      <div className="fixed bottom-0 left-0 right-0 bg-lime-400 rounded-t-3xl p-4">
+        <div className="flex justify-around items-center max-w-md mx-auto">
+          <button className="flex flex-col items-center gap-1 text-black">
+            <Home size={24} />
+            <span className="text-xs">Home</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 text-black opacity-60">
+            <Search size={24} />
+            <span className="text-xs">Search</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 text-black opacity-60">
+            <Bookmark size={24} />
+            <span className="text-xs">Saved</span>
+          </button>
+          <button className="flex flex-col items-center gap-1 text-black opacity-60">
+            <User size={24} />
+            <span className="text-xs">Profile</span>
+          </button>
+        </div>
+      </div>
+
+      <style>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .line-clamp-2 {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .prose h2 {
+          font-size: 1.5rem;
+          font-weight: bold;
+          margin-top: 1.5rem;
+          margin-bottom: 1rem;
+          color: #a3e635;
+        }
+        .prose h3 {
+          font-size: 1.25rem;
+          font-weight: bold;
+          margin-top: 1.25rem;
+          margin-bottom: 0.75rem;
+          color: #bef264;
+        }
+        .prose p {
+          margin-bottom: 1rem;
+          line-height: 1.75;
+        }
+      `}</style>
+    </div>
+  );
+}
